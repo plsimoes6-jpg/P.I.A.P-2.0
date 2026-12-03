@@ -1,0 +1,343 @@
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(82, 80, 80);
+}
+
+.container {
+    width: 700px;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column-reverse;
+    margin-top: -100px;
+    gap: 8px;
+}
+
+.area {
+    width: 100px;
+    height: 120px;
+}
+
+.pergunta {
+    width: 550px;
+    height: 50px;
+    border-radius: 30px;
+    font-size: 20px;
+    padding: 6px;
+}
+
+.colun {
+    width: 420px;
+    height: 100vh;
+    background-color: rgb(46, 45, 45);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    position: fixed;
+    left: 0;
+    padding-top: 80px;
+    gap: 20px;
+}
+
+input {
+    border: none;
+    outline: none;
+}
+
+.inicio, .biblioteca, .project {
+    width: 260px;
+    height: 50px;
+    cursor: pointer;
+    border-radius: 20px;
+    background-color: rgb(104, 102, 102);
+    font-size: 20px;
+    color: white;
+    border: none;
+}
+
+.inicio {
+    margin-top: 80px;
+}
+
+.inicio:hover, .biblioteca:hover, .project:hover {
+    opacity: 0.7;
+    background-color: rgb(70, 69, 69);
+}
+
+.robo {
+    width: 90px;
+    height: 90px;
+    margin: 1px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    background-color: transparent;
+    border: none;
+}
+
+.robo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("robo.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    border-radius: 30px;
+}
+
+@keyframes tremer {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    20% { transform: translate(-2px, 2px) rotate(-3deg); }
+    40% { transform: translate(2px, -2px) rotate(3deg); }
+    60% { transform: translate(-2px, -2px) rotate(-3deg); }
+    80% { transform: translate(2px, 2px) rotate(3deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.robo.falando::before {
+    animation: tremer 0.15s infinite linear;
+}
+
+.mais {
+    width: 40px;
+    height: 40px;
+    border-radius: 30px;
+    cursor: pointer;
+    display: flex;
+    position: fixed;
+    top: 54%;
+    right: 71%;
+    font-size: 20px;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background-color: white;
+}
+
+.mais:hover {
+    opacity: 0.7;
+    background-color: rgb(187, 185, 185);
+}
+
+.resposta {
+    width: 550px;
+    min-height: 60px;
+    color: white;
+    font-size: 18px;
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.cabecalho {
+    position: fixed;
+    top: 20px;
+    left: 60px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 100;
+}
+
+.marca {
+    width: 70px;
+    height: 70px;
+    background-color: white;
+    border-radius: 20px;
+    background-image: url("robo.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+.nome {
+    color: white;
+    font-size: 35px;
+    margin: 0;
+}
+
+
+.retangulo-cinza {
+    width: 1000px;
+    height: 800px;
+   background-color: rgb(60, 60, 60);
+    border-radius: 12px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.retangulo-cinza.escondido {
+    display: none;
+}
+
+.retangulo-cinza h2 {
+    color: white;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.nova-pergunta, .nova-resposta {
+    width: 600px;
+    height: 45px;
+    border-radius: 30px;
+    padding: 10px 20px;
+    font-size: 18px;
+    border: none;
+}
+
+.salvar-conhecimento {
+    width: 250px;
+    height: 45px;
+    border-radius: 30px;
+    background-color: rgb(46, 45, 45);
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    border: none;
+    margin-top: 10px;
+}
+
+.salvar-conhecimento:hover {
+    background-color: rgb(30, 30, 30);
+}
+
+/* ====== ÁREA EXTRA (BOTÃO +) ====== */
+.Area-extra {
+    width: 200px;
+    height: 150px;
+    background-color: white;
+    border-radius: 12px;
+    position: fixed;
+    top: 63%;
+    left: 800px;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.Area-extra.escondido {
+    display: none;
+}
+
+.amigo, .arquivos {
+    width: 180px;
+    height: 40px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    color: black;
+    font-size: 19px;
+}
+
+.amigo:hover, .arquivos:hover {
+    opacity: 0.7;
+    background-color: rgb(91, 89, 89);
+}
+
+
+.tela-dados {
+    width: 800px;
+    height: 600px;
+    background-color: rgb(60, 60, 60);
+    border-radius: 12px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+    gap: 15px;
+}
+
+.tela-dados.escondido {
+    display: none;
+}
+
+.tela-dados h2 {
+    color: white;
+    font-size: 28px;
+}
+
+.lista-dados {
+    width: 100%;
+    height: 400px;
+    overflow-y: auto;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.item-dado {
+    background-color: rgb(100, 100, 100);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 18px;
+}
+
+.item-dado strong {
+    color: #ffcc00;
+}
+
+.apagar-tudo, .fechar-dados {
+    width: 200px;
+    height: 45px;
+    border-radius: 30px;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: white;
+}
+
+.apagar-tudo {
+    background-color: #b30000;
+    margin-top: 10px;
+}
+
+.apagar-tudo:hover {
+    background-color: #cc0000;
+}
+
+.fechar-dados {
+    background-color: rgb(104, 102, 102);
+}
+
+.fechar-dados:hover {
+    background-color: rgb(70, 69, 69);
+}

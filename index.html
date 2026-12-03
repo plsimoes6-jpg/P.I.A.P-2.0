@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-Br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P.I.A.P</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+
+<body>
+ 
+
+  <div class="retangulo-cinza escondido">
+      <h2>Adicionar novos dados</h2>
+      <input type="text" class="nova-pergunta" placeholder="Digite a palavra-chave (ex: git)">
+      <input type="text" class="nova-resposta" placeholder="Digite a resposta para essa palavra...">
+      <button class="salvar-conhecimento">Salvar Resposta</button>
+  </div>
+
+ 
+  <div class="tela-dados escondido">
+    <h2>Dados Salvos</h2>
+    <div class="lista-dados"></div>
+    <button class="apagar-tudo">Apagar Tudo</button>
+    <button class="fechar-dados">Fechar</button>
+  </div>
+
+  <div class="container">
+    <input type="text" class="pergunta" placeholder="Digite sua pergunta...">
+    <div class="area">
+      <button class="robo"></button>
+    </div>
+    <button class="mais" id="bmais">+</button>
+  </div>
+
+  <div class="colun">
+    <div class="marca"></div>
+    <div class="nome">P.I.A.P</div>
+    <button type="button" class="inicio">Inicio</button>
+    <button type="button" class="biblioteca">Biblioteca</button>
+    <button type="button" class="project">Dados</button>
+  </div>
+
+  <div class="Area-extra escondido" id="extra">
+    <button class="amigo">Modo I.A</button>
+    <button class="arquivos">Arquivos</button>
+  </div>
+
+  <div class="area resposta"></div>
+
+</body>
+</html>
